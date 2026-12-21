@@ -18,6 +18,9 @@ set wildmenu
 " Always show the status line at the bottom, even if you only have one window open.
 set laststatus=2
 
+" keep context around the cursor
+set scrolloff=2
+
 " The backspace key has slightly unintuitive behavior by default. For example,
 " by default, you can't backspace before the insertion point set with 'i'.
 " This configuration makes backspace behave more reasonably, in that you can
@@ -47,8 +50,8 @@ set hlsearch
 nnoremap <leader>\ :nohlsearch<CR>
 
 " Unbind some useless/annoying default key bindings.
-nmap Q <Nop> " 'Q' in normal mode enters Ex mode. You almost never want this.
-
+" 'Q' in normal mode enters Ex mode. You almost never want this.
+nmap Q <Nop> 
 " Disable audible bell because it's annoying.
 set noerrorbells visualbell t_vb=
 
@@ -79,6 +82,9 @@ let fortran_have_tabs=1
 
 " Make tabs show up as 4 spaces
 set tabstop=4
+
+" language-aware indenting
+filetype plugin indent on
 
 " turn spelling on and off with F7
 set spell
