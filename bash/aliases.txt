@@ -10,11 +10,18 @@ if [ -x /usr/bin/dircolors ]; then
     alias egrep='egrep --color=auto'
 fi
 
+# move up directories
+alias ..='cd ..'
+alias ...='cd ../..'
 
 # ls aliases
 alias la="ls -a"
 alias ll="ls -lh"
 alias lla="ls -lah"
+
+# ask before clobbering files
+alias cp='cp -i'
+alias mv='mv -i'
 
 # human readable df
 alias df="df -h"
@@ -28,6 +35,11 @@ alias cls="clear -x"
 # typos
 alias gti='git'
 alias sl='ls'
+
+# Send file or stream to clipboard
+clip() {
+    printf '\033]52;c;%s\a' "$(cat "$@" | base64 | tr -d '\n')"
+}
 
 # local bash aliases
 if [ -f ~/.bash_aliases_local ]; then
