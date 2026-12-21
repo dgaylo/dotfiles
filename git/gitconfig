@@ -1,15 +1,18 @@
 [user]
-        name = Declan Gaylo
-        email = dgaylo@mit.edu
+	name = Declan Gaylo
+	email = dgaylo@mit.edu
 [core]
 	editor = vim
 [commit]
-        gpgsign = true
+	verbose = true
+	gpgsign = true
 [push]
 	autoSetupRemote = true
-
+[pull]
+	ff = only
 [alias]
-	graph = log --graph
+	graph = log --graph --oneline --decorate
+	unstage = restore --staged
 
 # For local configuration, including user.signingkey
 [include]
