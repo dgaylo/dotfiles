@@ -1,6 +1,8 @@
 " Set color scheme
-set background=dark
-colorscheme default
+if has('termguicolors')
+  set termguicolors
+endif
+colorscheme vsdark-black
 
 " Turn on syntax highlighting.
 syntax on
@@ -90,6 +92,7 @@ filetype plugin indent on
 set spell
 nnoremap <F7> :setlocal spell! spell?<CR>
 inoremap <F7> <c-o>:setlocal spell! spell?<CR>
+
 
 " formatting for spelling mistakes
 hi clear SpellBad
