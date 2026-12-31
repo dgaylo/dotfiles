@@ -20,6 +20,8 @@ bash:
 
 vim:
 	$(LINK_FILE) $(SRC_DIR)/vim/rc.txt $(HOME_DIR)/.vimrc
+	mkdir -p $(HOME_DIR)/.vim
+	$(LINK_DIR) $(SRC_DIR)/vim/colors $(HOME_DIR)/.vim/colors
 
 tmux:
 	git -C $(SRC_DIR) submodule update --init
